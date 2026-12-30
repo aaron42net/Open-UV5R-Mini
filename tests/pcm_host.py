@@ -10,6 +10,8 @@ import os
 import subprocess
 import sys
 
+from host_flags import HOST_FLAGS
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 HEAD = r'''
@@ -80,8 +82,7 @@ def main():
     with open(c, 'w', encoding='utf-8') as f:
         f.write(HEAD + src[i:j] + MAIN)
     exe = os.path.join(out, 'pcm_host' + ('.exe' if os.name == 'nt' else ''))
-    flags = ['-Dsection(x)=unused'] if sys.platform == 'darwin' else []
-    subprocess.run(['gcc', '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror', *flags, c, '-o', exe], check=True)
+    subprocess.run(['gcc', *HOST_FLAGS, '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror', c, '-o', exe], check=True)
     return subprocess.run([exe]).returncode
 
 

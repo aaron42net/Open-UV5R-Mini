@@ -22,6 +22,8 @@ import sys
 import threading
 import time
 
+from host_flags import HOST_FLAGS
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import uv5r_flasher as F  # noqa: E402
@@ -45,7 +47,7 @@ def build_dll(nrfb):
     os.makedirs(out, exist_ok=True)
     dll = os.path.join(out, 'update_nrfb.dll' if nrfb else 'update.dll')
     # -fPIC: some linkers refuse a shared object built without it
-    subprocess.run(['gcc', '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror', '-fPIC', '-shared', '-I', os.path.join(ROOT, 'src')]
+    subprocess.run(['gcc', *HOST_FLAGS, '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror', '-fPIC', '-shared', '-I', os.path.join(ROOT, 'src')]
                    + [os.path.join(ROOT, 'src', 'update', 'update.c'), os.path.join(ROOT, 'src', 'app', 'scratch.c'),
                       os.path.join(ROOT, 'src', 'variant', 'nrfb.c' if nrfb else 'nrf.c'), '-o', dll], check=True)
     return ctypes.CDLL(dll)

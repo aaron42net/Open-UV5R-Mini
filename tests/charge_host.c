@@ -3,6 +3,9 @@
  *   gcc -std=c11 -Isrc -o build/charge_host tests/charge_host.c && build/charge_host */
 #include <stdio.h>
 #include <stdlib.h>
+#ifdef __APPLE__
+#define section(x) unused          /* its compiler refuses ELF section names */
+#endif
 #include "../src/app/battery.c"
 
 uint8_t CALIB_Byte(uint16_t a) { (void)a; return 0xFF; }

@@ -9,6 +9,8 @@ import os
 import subprocess
 import sys
 
+from host_flags import HOST_FLAGS
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -19,7 +21,7 @@ def main():
     rc = 0
     for kind in ('nrf', 'nrfb'):
         exe = os.path.join(out, 'nrfb_regs_host_%s%s' % (kind, '.exe' if os.name == 'nt' else ''))
-        cmd = ['gcc', '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror',
+        cmd = ['gcc', *HOST_FLAGS, '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror',
                '-include', os.path.join(ROOT, 'tests', 'trim_wire_gpio.h'),
                '-I', os.path.join(ROOT, 'tests', 'stubs'), '-I', os.path.join(ROOT, 'src')]
         if kind == 'nrfb':

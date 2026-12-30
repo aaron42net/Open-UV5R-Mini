@@ -9,6 +9,8 @@ import os
 import subprocess
 import sys
 
+from host_flags import HOST_FLAGS
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -17,7 +19,7 @@ def main():
     os.makedirs(out, exist_ok=True)
     exe = os.path.join(out, 'version_host.exe' if os.name == 'nt' else 'version_host')
     env = dict(os.environ, TMPDIR=out, TEMP=out, TMP=out)
-    r = subprocess.run(['gcc', '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror',
+    r = subprocess.run(['gcc', *HOST_FLAGS, '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror',
                         '-I', os.path.join(ROOT, 'src'),
                         os.path.join(ROOT, 'tests', 'version_host.c'), '-o', exe],
                        env=env, capture_output=True, text=True)

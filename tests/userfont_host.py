@@ -10,6 +10,8 @@ import os
 import subprocess
 import sys
 
+from host_flags import HOST_FLAGS
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
 
@@ -22,7 +24,7 @@ def build():
     env = dict(os.environ, TMPDIR=out, TEMP=out, TMP=out)
     # -DTHEME_DYNAMIC: the system's own build, where COLOR_* read gTheme; -DDEBUGGING: the monitors, so MON_Char is
     # called too; -DPROGRAM_HOST_TEST: program.c without the UART and the pins.
-    r = subprocess.run(['gcc', '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror',
+    r = subprocess.run(['gcc', *HOST_FLAGS, '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror',
                         '-DTHEME_DYNAMIC', '-DPROGRAM_ENABLE=1', '-DSETTINGS_ENABLE_SAVE=1', '-DDEBUGGING=1',
                         '-DPROGRAM_HOST_TEST', '-I', SRC,
                         os.path.join(ROOT, 'tests', 'userfont_host.c'),

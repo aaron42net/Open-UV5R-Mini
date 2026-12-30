@@ -7,6 +7,8 @@ import os
 import subprocess
 import sys
 
+from host_flags import HOST_FLAGS
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'build', 'host')
 APPS = os.environ.get('UV5R_APPS') or os.path.join(os.path.dirname(ROOT), 'UV-5R-Mini-Apps')
@@ -28,7 +30,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     env = dict(os.environ, TMPDIR=OUT, TEMP=OUT, TMP=OUT)
     exe = os.path.join(OUT, 'cw_app_host.exe' if os.name == 'nt' else 'cw_app_host')
-    r = subprocess.run(['gcc', *flags, '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror',
+    r = subprocess.run(['gcc', *HOST_FLAGS, *flags, '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror',
                         '-I', os.path.join(ROOT, 'src'), '-I', APP,
                         os.path.join(ROOT, 'tests', 'cw_app_host.c'),
                         os.path.join(APP, 'cw.c'), os.path.join(APP, 'keyer.c'), *extra, '-o', exe],

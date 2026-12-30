@@ -3,6 +3,9 @@
  *   gcc -std=c11 -Isrc -o build/heap_host tests/heap_host.c && build/heap_host */
 #include <stdio.h>
 #include <string.h>
+#ifdef __APPLE__
+#define section(x) unused          /* its compiler refuses ELF section names */
+#endif
 #define FMGLUE_HEAP_ONLY 1
 #include "../src/platform/jl_sdk/fm_glue.c"
 

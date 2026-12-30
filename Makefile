@@ -199,6 +199,8 @@ PYTHON ?= python
 else
 PYTHON ?= python3
 endif
+# macOS's compiler refuses ELF section names, and make check's syntax passes don't need them
+HOST_FLAGS := $(if $(filter Darwin,$(shell uname)),-D'section(x)=unused')
 STOCK_UFW ?= firmware/stock-nrf-v0.27-hw1.7.ufw
 TO_STOCK_PATCH ?= firmware/uv5rmini-fw-to-stock-nrf-v0.27-hw1.7-1.1.0.patch.json
 REF_UFW := build/stock-flashable-reference.ufw
@@ -339,11 +341,11 @@ check:
 	$(PYTHON) tests/userfont_host.py
 	$(PYTHON) tests/trim_wire_host.py
 	$(PYTHON) tests/nrfb_regs_host.py
-	gcc -fsyntax-only -std=c11 -Wall -Wextra -Isrc $(FEATURE_FLAGS) $(SRC)
-	gcc -fsyntax-only -std=c11 -Wall -Wextra -Wno-int-to-pointer-cast -Isrc -DSPLIT_IMAGE=1 $(FEATURE_FLAGS) $(SRC)
-	gcc -fsyntax-only -std=c11 -Wall -Wextra -Isrc -DSPLIT_IMAGE=1 -DCORE_BUILD=1 $(CORE_SRC)
-	gcc -fsyntax-only -std=c11 -Wall -Wextra -Isrc $(filter-out -DINPUT_ENABLE=%,$(FEATURE_FLAGS)) -DINPUT_ENABLE=0 $(SRC)
-	gcc -fsyntax-only -std=c11 -Wall -Wextra -Isrc src/variant/nrfb.c
+	gcc -fsyntax-only -std=c11 -Wall -Wextra $(HOST_FLAGS) -Isrc $(FEATURE_FLAGS) $(SRC)
+	gcc -fsyntax-only -std=c11 -Wall -Wextra $(HOST_FLAGS) -Wno-int-to-pointer-cast -Isrc -DSPLIT_IMAGE=1 $(FEATURE_FLAGS) $(SRC)
+	gcc -fsyntax-only -std=c11 -Wall -Wextra $(HOST_FLAGS) -Isrc -DSPLIT_IMAGE=1 -DCORE_BUILD=1 $(CORE_SRC)
+	gcc -fsyntax-only -std=c11 -Wall -Wextra $(HOST_FLAGS) -Isrc $(filter-out -DINPUT_ENABLE=%,$(FEATURE_FLAGS)) -DINPUT_ENABLE=0 $(SRC)
+	gcc -fsyntax-only -std=c11 -Wall -Wextra $(HOST_FLAGS) -Isrc src/variant/nrfb.c
 
 clean:
 	rm -rf $(BUILD)

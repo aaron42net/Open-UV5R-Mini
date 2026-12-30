@@ -8,6 +8,8 @@ The seam the two layer tests stub: neither rf_host nor radio_host can see the ot
 import os
 import subprocess
 
+from host_flags import HOST_FLAGS
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -23,7 +25,7 @@ def main():
 
 def run(out, env, variant):
     exe = os.path.join(out, f'cw_chain_host_{variant}' + ('.exe' if os.name == 'nt' else ''))
-    r = subprocess.run(['gcc', '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror', '-DRADIO_ENABLE_TX=1',
+    r = subprocess.run(['gcc', *HOST_FLAGS, '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror', '-DRADIO_ENABLE_TX=1',
                         '-I', os.path.join(ROOT, 'tests', 'stubs'), '-I', os.path.join(ROOT, 'src'),
                         os.path.join(ROOT, 'tests', 'cw_chain_host.c'),
                         os.path.join(ROOT, 'src', 'app', 'rf.c'),

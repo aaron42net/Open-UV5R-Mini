@@ -4,6 +4,8 @@ import os
 import re
 import subprocess
 
+from host_flags import HOST_FLAGS
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'build', 'host')
 
@@ -12,7 +14,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     env = dict(os.environ, TMPDIR=OUT, TEMP=OUT, TMP=OUT)
     exe = os.path.join(OUT, 'rf_cleanup_host.exe' if os.name == 'nt' else 'rf_cleanup_host')
-    cmd = ['gcc', '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror', '-I', os.path.join(ROOT, 'src'),
+    cmd = ['gcc', *HOST_FLAGS, '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror', '-I', os.path.join(ROOT, 'src'),
            os.path.join(ROOT, 'tests', 'rf_cleanup_host.c'), os.path.join(ROOT, 'src', 'app', 'rf.c'),
            os.path.join(ROOT, 'src', 'app', 'input.c'), os.path.join(ROOT, 'src', 'app', 'apptx.c'),
            os.path.join(ROOT, 'src', 'app', 'tot.c'), '-o', exe]

@@ -10,6 +10,8 @@ import os
 import subprocess
 import sys
 
+from host_flags import HOST_FLAGS
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -34,8 +36,7 @@ def main():
             print('FAIL app.c does not have %r' % call)
             return 1
     exe = os.path.join(out, 'app_keys_host' + ('.exe' if os.name == 'nt' else ''))
-    flags = ['-Dsection(x)=unused'] if sys.platform == 'darwin' else []
-    subprocess.run(['gcc', '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror', *flags, '-DSETTINGS_ENABLE_SAVE=1',
+    subprocess.run(['gcc', *HOST_FLAGS, '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror', '-DSETTINGS_ENABLE_SAVE=1',
                     '-I', os.path.join(ROOT, 'src'), '-I', out, os.path.join(ROOT, 'tests', 'app_keys_host.c'),
                     '-o', exe], check=True)
     return subprocess.run([exe]).returncode

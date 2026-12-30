@@ -8,6 +8,8 @@ import os
 import subprocess
 import sys
 
+from host_flags import HOST_FLAGS
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -16,7 +18,7 @@ def main():
     os.makedirs(out, exist_ok=True)
     exe = os.path.join(out, 'trim_wire_host' + ('.exe' if os.name == 'nt' else ''))
     src = lambda *p: os.path.join(ROOT, 'src', *p)
-    subprocess.run(['gcc', '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror', '-DAPP_TEXT_ENABLE=1',
+    subprocess.run(['gcc', *HOST_FLAGS, '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror', '-DAPP_TEXT_ENABLE=1',
                     '-include', os.path.join(ROOT, 'tests', 'trim_wire_gpio.h'),
                     '-I', os.path.join(ROOT, 'tests', 'stubs'), '-I', os.path.join(ROOT, 'src'),
                     os.path.join(ROOT, 'tests', 'trim_wire_host.c'), os.path.join(ROOT, 'tests', 'trim_wire_stubs.c'), src('driver', 'bk4819.c'), src('store', 'calib.c'), src('variant', 'nrf.c'),
