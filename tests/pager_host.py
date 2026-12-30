@@ -128,6 +128,7 @@ void BK4819_WriteRegister(uint8_t r, uint16_t v)
 uint16_t BK4819_TakeFlags(uint16_t m) { uint16_t f = flags & m; flags &= ~m; return f; }
 uint32_t SYSTEM_Raw(void) { us += 20; if (us >= 1000) { us -= 1000; ms1(); } return T * 375u; }
 uint32_t SYSTEM_TicksPerSec(void) { return 375000u; }
+void SYSTEM_DelayMs(uint32_t ms) { while (ms--) ms1(); }
 bool WIRE_Start(WireTap_t t) { (void)t; return false; } void WIRE_Stop(void) {} bool WIRE_On(void) { return false; }
 void APP_HoldSaves(bool on_) { (void)on_; } void APP_OwnSide(void) {} void APP_Step(int d) { gVfo.freq += d * 1250; }
 void APP_ModeSay(const char *t, uint16_t c) { (void)c; strncpy(said, t, 63); says++; }
