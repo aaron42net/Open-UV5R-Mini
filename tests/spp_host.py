@@ -29,9 +29,10 @@ def build_run(name, files, extra, tag):
 
 def main():
     bad = 0
-    san = ['-fsanitize=address,undefined', '-fno-sanitize-recover=all']
+    flags = ['-DBTC_SSP=1', '-DBTC_JUSTWORKS=0']
+    san = [*flags, '-fsanitize=address,undefined', '-fno-sanitize-recover=all']
     for name, files in RUNS:
-        r, err = build_run(name, files, ['-DBTC_SSP=1', '-DBTC_JUSTWORKS=0'], '')
+        r, err = build_run(name, files, flags, '')
         if r is None:
             print(f'{name}: does not build\n{err}')
             bad += 1
