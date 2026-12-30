@@ -81,7 +81,7 @@ static unsigned play(FILE *fp, char *name, size_t size)
 				fseek(fp, back, SEEK_CUR);
 				break;
 			}
-			snprintf(name, size, "%s", line + 2);
+			snprintf(name, size, "%.*s", (int)size - 1, line + 2);
 			name[strcspn(name, "\n")] = 0;
 			continue;
 		}
