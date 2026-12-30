@@ -1,11 +1,11 @@
 /* wirecheck.h of the voice apps (UV-5R-Mini-Apps) with a made-up radio chip and wire: python tests/wirecheck_host.py */
+#include "app/userapp.h"   /* before <string.h>, which makes memcpy a macro on macOS */
+#include "wirecheck.h"
 #include <assert.h>
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "app/userapp.h"
-#include "wirecheck.h"
 
 static uint16_t regs[128], was[128];
 static WireTap_t s_tap;

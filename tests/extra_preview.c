@@ -1,9 +1,9 @@
 /* One extra app (of UV-5R-Mini-Apps, the file APPFILE) with a stand-in LCD and receiver: see tests/extra_host.py. */
+#include "app/userapp.h"   /* before <string.h>, which makes memcpy a macro on macOS */
+#include "radio/fskrx.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "app/userapp.h"
-#include "radio/fskrx.h"
 
 static int pc_random(int n) { static unsigned s = 7; s = s * 1103515245u + 12345u; return (int)(s >> 8) % n; }
 #define Random pc_random

@@ -4,10 +4,10 @@
  * output high -> output low -> input, the screen says what the pin is doing, and leave stops the wire and releases it.
  * The bug this catches: output low must not be displayed or sampled as if the pin were still an input.
  */
+#include "app/userapp.h"   /* before <string.h>, which makes memcpy a macro on macOS */
+#include "board.h"
 #include <stdio.h>
 #include <string.h>
-#include "app/userapp.h"
-#include "board.h"
 
 static char screen[512];
 static bool feat_present = true, claim_ok = true, stream_ok = true;

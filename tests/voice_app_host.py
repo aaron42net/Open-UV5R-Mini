@@ -19,9 +19,9 @@ STUB = r'''
 #include <stdint.h>
 #include <stdbool.h>
 #include <stdlib.h>
+#include "app/userapp.h"   /* before <string.h>, which makes memcpy a macro on macOS */
 #include <string.h>
 #include <stdio.h>
-#include "app/userapp.h"
 #ifdef _WIN32
 #define EXPORT __declspec(dllexport)
 #else

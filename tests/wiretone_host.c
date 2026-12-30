@@ -1,10 +1,10 @@
 /* The WIRE TEST app (tests/wiretone_app.c) with a made-up radio chip and wire: python tests/wiretone_host.py */
+#include "wiretone_app.c"   /* before <string.h>, which makes memcpy a macro on macOS */
 #include <assert.h>
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "wiretone_app.c"
 
 static uint16_t regs[128], was[128];
 static WireTap_t s_tap;

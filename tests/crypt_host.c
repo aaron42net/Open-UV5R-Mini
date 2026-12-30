@@ -1,8 +1,8 @@
 /* src/driver/crypt.c on stdin and stdout: see tests/crypt_host.mjs. Bytes in hex, "-" for none. */
+#include "../src/driver/crypt.c"   /* before <string.h>, which makes memcpy a macro on macOS */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "../src/driver/crypt.c"
 
 void SYSTEM_WatchdogClear(void) { }
 bool BT_LePoll(BT_LeReport_t *r) { (void)r; return false; }
