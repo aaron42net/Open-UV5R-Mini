@@ -17,7 +17,7 @@ for (const [size, width, height] of [['9x12', 9, 12], ['6x6', 6, 6]]) {
   assert.equal(font.height, height);
   assert.deepEqual(packFont(font), bytes, 'upstream repack must reproduce the entire file');
   const blocks = readFileSync(resolve(root, `assets/fonts/ui-plus-${size}.txt`), 'utf8')
-    .split(/^@/m).slice(1);
+    .split(/^@/m).slice(1).filter(b => parseInt(b, 16) < 0x60);   // the file has these; the others are the system's
   assert.equal(blocks.length, 64);
   for (const block of blocks) {
     const [code, ...lines] = block.trim().split(/\r?\n/);
