@@ -16,6 +16,9 @@ if os.name == 'nt' and os.path.isdir('C:/msys64/mingw64/bin'):
     os.add_dll_directory('C:/msys64/mingw64/bin')
 
 STUB = r'''
+#ifndef RX_PHONE
+#define RX_PHONE 0
+#endif
 #include <stdint.h>
 #include <stdbool.h>
 #include <stdlib.h>
@@ -33,11 +36,13 @@ STUB = r'''
 #include "platform/jl_sdk/fmrx.h"
 #include "store/channels.h"
 #include "app/appdata.h"
+#include "bt/bt.h"
 extern bool (*gMonApp)(const char *s);
 void MON_Line(const char *s);
 #include "%(app)s"
 bool (*gMonApp)(const char *s);
 uint32_t gAppMode, gAppsUptimeMs;
+BtRaw_t gBtRaw;
 EXPORT uint32_t gAppModeIdx;
 __typeof__(gVfo) gVfo;
 static uint32_t sq_from = ~0u - 999u, sq_to = ~0u - 999u, T, tuned, mute_every, turn, voice_ms, nsig, stops, amp, hiss;     /* T: ms */
