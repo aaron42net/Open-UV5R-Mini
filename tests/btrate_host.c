@@ -5,7 +5,13 @@
  *   gcc -std=c11 -DBT_LE_ENABLE=1 -DENABLE_BT_LE=1 -Isrc -Wno-attributes -o build/btrate_host tests/btrate_host.c src/bt/gatt.c src/bt/smp.c && build/btrate_host */
 #include <stdio.h>
 #include <string.h>
+#ifdef __APPLE__
+#define section(x) unused          /* its compiler refuses ELF section names */
+#endif
+#define BT_CLASSIC_ENABLE 0
 #include "platform/jl_sdk/bt_le.c"
+
+int config_btctler_le_rx_nums;       /* bt_glue.c's */
 
 static uint32_t now;
 static unsigned req_fast, req_slow, frees, got;
