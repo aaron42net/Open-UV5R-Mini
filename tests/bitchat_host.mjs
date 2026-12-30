@@ -25,6 +25,7 @@ let frames = [];
 class Proc {                                        // the app; its ACL packets are put together again per link
   constructor(seed = 0, name = 'WILD MOTH 37') {
     this.p = spawn(process.env.WSL ? 'wsl' : exe, [...(process.env.WSL ? [process.env.WSL] : []), String(seed), name], { stdio: ['pipe', 'pipe', 'inherit'] });
+    this.p.stdout.setEncoding('latin1');          // the app's letters are Latin-1
     this.name = name; this.lines = []; this.queue = []; this.cur = {}; this.onOut = () => {}; this.ev = [];
     this.closed = new Promise(r => this.p.on('close', r));
     createInterface({ input: this.p.stdout }).on('line', l => {
@@ -214,7 +215,7 @@ for (const [pack, o] of [[b => deflateRawSync(b), {}], [b => deflateSync(b), {}]
   await write(ann.say('next ' + Math.random()));
 }
 await write(ann.say('x'.repeat(40) + 'é€ z', {}));
-check((await cmd('M')).at(-1) === 'msg 0 ann: ' + 'x'.repeat(40) + '?? z', 'letters the radio doesn\'t have: ' + (await cmd('M')).at(-1).slice(-6));
+check((await cmd('M')).at(-1) === 'msg 0 ann: ' + 'x'.repeat(40) + 'é? z', 'an accented letter is kept, one the radio doesn\'t have is not: ' + (await cmd('M')).at(-1).slice(-6));
 // in pieces of 20, and as a long write
 const big = ann.say('in pieces');
 for (let i = 0; i < big.length; i += 20) { await l2(4, Buffer.concat([Buffer.from([0x52, 6, 0]), big.subarray(i, i + 20)])); await tick(1); }
