@@ -49,6 +49,13 @@ The same commands work in a normal shell, with `python3` in place of `python`, t
 pi32v2-llvm release for Linux. The Makefile and the tests run `python3` outside Windows; set `PYTHON` to use another
 one. `tests/updater_host.py` runs on Linux too.
 
+### macOS
+
+The same commands work in a normal shell, with `python3` in place of `python`, the system's `make`, Apple's clang as
+`gcc`, and the pi32v2-llvm release for macOS. `tests/sdk_libc_host.py` and `tests/updater_host.py` skip there. The
+source names ELF sections, which macOS's compiler refuses, so a test that builds such a file passes gcc the `HOST_FLAGS`
+of `tests/host_flags.py`. A test of an app includes `<string.h>` after `app/userapp.h`.
+
 ## 4. Build
 
 ```powershell
