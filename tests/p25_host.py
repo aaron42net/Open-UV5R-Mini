@@ -7,6 +7,7 @@ left out as the app misses them, and the system, the site and the calls with the
 import ctypes, os, random, subprocess, sys
 import numpy as np
 from scipy import signal
+from host_flags import HOST_FLAGS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPS = os.environ.get('UV5R_APPS') or os.path.join(os.path.dirname(ROOT), 'UV-5R-Mini-Apps')
 A = os.path.join(APPS, 'p25')
@@ -23,7 +24,7 @@ void C4FM_Voice(const uint8_t *m) { if (gNvo < 4096u) for (int i = 0; i < 18; i+
 void C4FM_Lc(const uint8_t *m) { (void)m; }
 void C4FM_Es(const uint8_t *m) { (void)m; }
 ''')
-subprocess.run(['gcc', '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror', '-Wno-stringop-overflow', '-Wno-array-parameter', '-shared', '-fPIC',
+subprocess.run(['gcc', *HOST_FLAGS, '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror', '-Wno-stringop-overflow', '-Wno-array-parameter', '-shared', '-fPIC',
                 '-I', A, '-o', dll, stub, os.path.join(A, 'c4fm.c'), os.path.join(A, 'tsbk.c')], check=True)
 if os.name == 'nt' and os.path.isdir('C:/msys64/mingw64/bin'):
     os.add_dll_directory('C:/msys64/mingw64/bin')

@@ -6,6 +6,7 @@ With a recording (SDRangel, 24 bit) its control channel is decoded too."""
 import ctypes, os, random, struct, subprocess, sys
 import numpy as np
 from scipy import signal
+from host_flags import HOST_FLAGS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPS = os.environ.get('UV5R_APPS') or os.path.join(os.path.dirname(ROOT), 'UV-5R-Mini-Apps')
 OUT = os.path.join(ROOT, 'build', 'host')
@@ -20,7 +21,7 @@ void C4FM_Voice(const uint8_t *m) { PUT(gV, nV, m); }
 void C4FM_Lc(const uint8_t *m) { PUT(gLc, nL, m); }
 void C4FM_Es(const uint8_t *m) { PUT(gEs, nE, m); }
 ''')
-subprocess.run(['gcc', '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror', '-Wno-stringop-overflow', '-Wno-array-parameter', '-shared', '-fPIC',
+subprocess.run(['gcc', *HOST_FLAGS, '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror', '-Wno-stringop-overflow', '-Wno-array-parameter', '-shared', '-fPIC',
                 '-I', os.path.join(APPS, 'p25fm'), '-o', dll, stub, os.path.join(APPS, 'p25fm', 'c4fm.c')], check=True)
 L = ctypes.CDLL(dll)
 FS, SPS = 600000, 125
